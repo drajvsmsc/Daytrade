@@ -1,0 +1,100 @@
+app:
+  timezone: "Asia/Kolkata"
+  output_dir: "./outputs"
+  log_level: "INFO"
+  provider_mode: "groww_fallback"  # groww_fallback | yfinance | mock
+
+market:
+  session_start: "09:15:00"
+  session_end: "15:30:00"
+  premarket_start: "09:00:00"
+  premarket_end: "09:15:00"
+
+risk:
+  account_size: 100000
+  max_risk_per_trade: 1000
+  max_risk_pct: 0.01
+  min_rr: 2.0
+  max_daily_loss: 5000
+
+filters:
+  min_price: 20.0
+  max_price: 10000.0
+  min_avg_volume: 200000
+  min_atr: 1.0
+  min_rel_volume: 1.5
+  min_gap_pct: 2.0
+
+universe:
+  source: "groww"  # groww | ./data/universe_nse.csv
+  max_symbols: 0
+  mock_symbols:
+    - RELIANCE
+    - TCS
+    - INFY
+    - HDFCBANK
+    - ICICIBANK
+    - SBIN
+    - ITC
+    - HINDUNILVR
+    - LT
+    - KOTAKBANK
+    - AXISBANK
+    - BAJFINANCE
+    - MARUTI
+    - WIPRO
+    - HCLTECH
+    - ADANIENT
+    - ADANIPORTS
+    - TATAMOTORS
+    - SUNPHARMA
+    - ULTRACEMCO
+
+intraday:
+  interval: "5m"
+  lookback_days: 5
+
+daily:
+  lookback_days: 30
+
+stocks_in_play:
+  require_catalyst: true
+  min_catalyst_confidence: 0.6
+  prefer_unique_catalyst: true
+
+providers:
+  groww:
+    enabled: true
+    base_url: "https://api.groww.in"
+    endpoints:
+      symbols: "https://growwapi-assets.groww.in/instruments/instrument.csv"
+      ohlcv: "/v1/historical/candle/range"
+    auth:
+      headers:
+        Accept: "application/json"
+        Authorization: "Bearer {api_key}"
+        X-API-VERSION: "1.0"
+    request:
+      timeout_sec: 20
+      max_retries: 3
+      backoff_sec: 1.0
+      params:
+        exchange: "NSE"
+        segment: "CASH"
+        interval_in_minutes: 1440
+      param_mapping:
+        start: "start_time"
+        end: "end_time"
+        symbol: "trading_symbol"
+  yfinance:
+    enabled: true
+    suffix: ".NS"
+    interval: "5m"
+    auto_adjust: false
+    prepost: false
+  mock:
+    enabled: true
+
+outputs:
+  report_json: "report.json"
+  report_md: "report.md"

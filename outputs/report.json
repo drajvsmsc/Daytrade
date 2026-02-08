@@ -1,0 +1,208 @@
+{
+  "abcd": [],
+  "bull_flag": [
+    {
+      "symbol": "MSFT",
+      "setup": "Bull Flag",
+      "score": 63.58,
+      "entry": 402.61,
+      "stop": 401.52,
+      "target": 404.79,
+      "rr": 2.0,
+      "shares": 917,
+      "status": "accepted",
+      "reasons": [
+        "Impulse move + tight consolidation + breakout"
+      ],
+      "invalidations": []
+    }
+  ],
+  "reversal": [],
+  "vwap": [],
+  "ma_trend": [
+    {
+      "symbol": "TSLA",
+      "setup": "Moving Average Trend",
+      "score": 68.0,
+      "entry": 411.75,
+      "stop": 411.64,
+      "target": 411.97,
+      "rr": 2.0,
+      "shares": 9090,
+      "status": "accepted",
+      "reasons": [
+        "9 EMA pullback in uptrend"
+      ],
+      "invalidations": []
+    }
+  ],
+  "support_resistance": [
+    {
+      "symbol": "AAPL",
+      "setup": "Support Bounce",
+      "score": 65.0,
+      "entry": 277.26,
+      "stop": 276.97,
+      "target": 277.84,
+      "rr": 2.0,
+      "shares": 3448,
+      "status": "accepted",
+      "reasons": [
+        "Price near support"
+      ],
+      "invalidations": []
+    },
+    {
+      "symbol": "AAPL",
+      "setup": "Resistance Fade",
+      "score": 65.0,
+      "entry": 277.24,
+      "stop": 277.6,
+      "target": 276.52,
+      "rr": 2.0,
+      "shares": 2777,
+      "status": "accepted",
+      "reasons": [
+        "Price near resistance"
+      ],
+      "invalidations": []
+    },
+    {
+      "symbol": "MSFT",
+      "setup": "Resistance Fade",
+      "score": 65.0,
+      "entry": 402.99,
+      "stop": 403.3788,
+      "target": 402.2124,
+      "rr": 2.0,
+      "shares": 2572,
+      "status": "accepted",
+      "reasons": [
+        "Price near resistance"
+      ],
+      "invalidations": []
+    },
+    {
+      "symbol": "NVDA",
+      "setup": "Support Bounce",
+      "score": 65.0,
+      "entry": 185.2,
+      "stop": 184.92,
+      "target": 185.76,
+      "rr": 2.0,
+      "shares": 3571,
+      "status": "accepted",
+      "reasons": [
+        "Price near support"
+      ],
+      "invalidations": []
+    },
+    {
+      "symbol": "NVDA",
+      "setup": "Resistance Fade",
+      "score": 65.0,
+      "entry": 185.18,
+      "stop": 185.44,
+      "target": 184.66,
+      "rr": 2.0,
+      "shares": 3846,
+      "status": "accepted",
+      "reasons": [
+        "Price near resistance"
+      ],
+      "invalidations": []
+    },
+    {
+      "symbol": "TSLA",
+      "setup": "Support Bounce",
+      "score": 65.0,
+      "entry": 411.75,
+      "stop": 411.22,
+      "target": 412.81,
+      "rr": 2.0,
+      "shares": 1886,
+      "status": "accepted",
+      "reasons": [
+        "Price near support"
+      ],
+      "invalidations": []
+    },
+    {
+      "symbol": "TSLA",
+      "setup": "Resistance Fade",
+      "score": 65.0,
+      "entry": 411.73,
+      "stop": 412.05,
+      "target": 411.09,
+      "rr": 2.0,
+      "shares": 3125,
+      "status": "accepted",
+      "reasons": [
+        "Price near resistance"
+      ],
+      "invalidations": []
+    }
+  ],
+  "orb": [
+    {
+      "symbol": "AAPL",
+      "setup": "ORB 15m",
+      "score": 72.0,
+      "entry": 269.79,
+      "stop": 269.25,
+      "target": 270.87,
+      "rr": 2.0,
+      "shares": 1851,
+      "status": "accepted",
+      "reasons": [
+        "Breakout above opening range"
+      ],
+      "invalidations": []
+    },
+    {
+      "symbol": "MSFT",
+      "setup": "ORB 15m",
+      "score": 72.0,
+      "entry": 411.83,
+      "stop": 412.48,
+      "target": 410.53,
+      "rr": 2.0,
+      "shares": 1538,
+      "status": "accepted",
+      "reasons": [
+        "Breakdown below opening range"
+      ],
+      "invalidations": []
+    },
+    {
+      "symbol": "NVDA",
+      "setup": "ORB 15m",
+      "score": 72.0,
+      "entry": 179.43,
+      "stop": 179.1,
+      "target": 180.09,
+      "rr": 2.0,
+      "shares": 3030,
+      "status": "accepted",
+      "reasons": [
+        "Breakout above opening range"
+      ],
+      "invalidations": []
+    },
+    {
+      "symbol": "TSLA",
+      "setup": "ORB 15m",
+      "score": 72.0,
+      "entry": 420.14,
+      "stop": 420.76,
+      "target": 418.9,
+      "rr": 2.0,
+      "shares": 1612,
+      "status": "accepted",
+      "reasons": [
+        "Breakdown below opening range"
+      ],
+      "invalidations": []
+    }
+  ]
+}
