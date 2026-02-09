@@ -38,10 +38,11 @@ class DataAgent(BaseAgent):
         config = ctx.config
         progress = ctx.get("progress")
         provider_mode = ctx.get("provider_mode", config.get("app.provider_mode", "groww_fallback"))
+        index_filter = ctx.get("index_filter", "all")
 
-        symbols = self._load_universe(config, provider_mode)
+        symbols = self._load_universe(config, provider_mode, index_filter)
         if progress is not None:
-            progress.set_stage("data_fetch", status="Fetching market data")
+            progress.set_stage("data_fetch", status=f"Fetching market data ({len(symbols)} symbols)")
             progress.set_total(len(symbols))
 
         daily_lookback = int(config.get("daily.lookback_days", 30))
@@ -65,9 +66,27 @@ class DataAgent(BaseAgent):
         ctx.put("intraday_data", intraday_data)
         return ctx
 
-    def _load_universe(self, config: Config, provider_mode: str) -> List[str]:
+    def _load_universe(self, config: Config, provider_mode: str, index_filter: str = "all") -> List[str]:
+        # Import nifty indices data
+        try:
+            from data.nifty_indices import get_index_symbols
+        except ImportError:
+            import sys
+            sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "data"))
+            from nifty_indices import get_index_symbols
+        
         source = config.get("universe.source")
         max_symbols = int(config.get("universe.max_symbols", 0))
+        
+        # Get index symbols if a specific index is selected
+        index_symbols = None
+        if index_filter and index_filter.lower() != "all":
+            index_symbols = get_index_symbols(index_filter)
+            if index_symbols:
+                # If a valid index is selected, use those symbols directly
+                symbols = list(index_symbols)
+                return symbols[:max_symbols] if max_symbols and len(symbols) > max_symbols else symbols
+        
         if provider_mode == "mock":
             mock_symbols = config.get("universe.mock_symbols", [])
             if mock_symbols:
@@ -124,6 +143,12 @@ class DataAgent(BaseAgent):
         if "instrument_type" in frame.columns:
             frame = frame[frame["instrument_type"].astype(str).str.upper().isin(["EQ", "EQUITY"])]
 
+        # Filter by series to only include regular equities (EQ series only)
+        # Excludes: BE/BZ (Trade-to-Trade), SM/ST (SME stocks), SG (State Govt bonds), NCDs, etc.
+        valid_equity_series = ["EQ"]
+        if "series" in frame.columns:
+            frame = frame[frame["series"].astype(str).str.upper().isin(valid_equity_series)]
+
         symbol_col = "trading_symbol" if "trading_symbol" in frame.columns else "symbol"
         if symbol_col not in frame.columns:
             return []
@@ -176,6 +201,13 @@ class DataAgent(BaseAgent):
     def _normalize(self, frame: pd.DataFrame) -> pd.DataFrame:
         if frame is None or frame.empty:
             return pd.DataFrame()
+        
+        # Handle MultiIndex columns from newer yfinance versions
+        if isinstance(frame.columns, pd.MultiIndex):
+            frame.columns = frame.columns.get_level_values(0)
+            # Drop any duplicate columns that may result from the MultiIndex flattening
+            frame = frame.loc[:, ~frame.columns.duplicated()]
+        
         columns = {}
         for col in frame.columns:
             if isinstance(col, tuple):

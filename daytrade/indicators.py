@@ -49,3 +49,79 @@ def support_resistance_levels(df: pd.DataFrame, lookback: int = 20) -> Tuple[flo
         return (np.nan, np.nan)
     recent = df.tail(lookback)
     return float(recent["low"].min()), float(recent["high"].max())
+
+
+def macd(
+    series: pd.Series, 
+    fast: int = 12, 
+    slow: int = 26, 
+    signal: int = 9
+) -> Tuple[pd.Series, pd.Series, pd.Series]:
+    """
+    Calculate MACD (Moving Average Convergence Divergence).
+    
+    A key indicator from Andrew Aziz's book for confirming trend direction
+    and momentum in both daily and intraday timeframes.
+    
+    Args:
+        series: Price series (typically close prices)
+        fast: Fast EMA period (default 12)
+        slow: Slow EMA period (default 26)
+        signal: Signal line EMA period (default 9)
+        
+    Returns:
+        Tuple of (macd_line, signal_line, histogram)
+    """
+    ema_fast = ema(series, fast)
+    ema_slow = ema(series, slow)
+    macd_line = ema_fast - ema_slow
+    signal_line = ema(macd_line, signal)
+    histogram = macd_line - signal_line
+    return macd_line, signal_line, histogram
+
+
+def rsi(series: pd.Series, window: int = 14) -> pd.Series:
+    """
+    Calculate RSI (Relative Strength Index).
+    
+    Useful for identifying overbought/oversold conditions and
+    confirming reversals.
+    
+    Args:
+        series: Price series (typically close prices)
+        window: RSI period (default 14)
+        
+    Returns:
+        RSI values (0-100)
+    """
+    delta = series.diff()
+    gain = (delta.where(delta > 0, 0)).rolling(window=window).mean()
+    loss = (-delta.where(delta < 0, 0)).rolling(window=window).mean()
+    rs = gain / loss.replace(0, np.nan)
+    return 100 - (100 / (1 + rs))
+
+
+def bollinger_bands(
+    series: pd.Series, 
+    window: int = 20, 
+    num_std: float = 2.0
+) -> Tuple[pd.Series, pd.Series, pd.Series]:
+    """
+    Calculate Bollinger Bands.
+    
+    Useful for identifying volatility squeezes before breakouts.
+    
+    Args:
+        series: Price series (typically close prices)
+        window: SMA period (default 20)
+        num_std: Number of standard deviations (default 2.0)
+        
+    Returns:
+        Tuple of (upper_band, middle_band, lower_band)
+    """
+    middle = sma(series, window)
+    std = series.rolling(window=window).std()
+    upper = middle + (std * num_std)
+    lower = middle - (std * num_std)
+    return upper, middle, lower
+

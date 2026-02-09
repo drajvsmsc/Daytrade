@@ -1,208 +1,104 @@
 {
-  "abcd": [],
-  "bull_flag": [
+  "abcd": [
     {
-      "symbol": "MSFT",
-      "setup": "Bull Flag",
-      "score": 63.58,
-      "entry": 402.61,
-      "stop": 401.52,
-      "target": 404.79,
+      "symbol": "INFY",
+      "setup": "ABCD Support Dip",
+      "score": 50.0,
+      "entry": 1504.81,
+      "stop": 1488.52,
+      "target": 1537.3901,
       "rr": 2.0,
-      "shares": 917,
+      "shares": 61,
       "status": "accepted",
       "reasons": [
-        "Impulse move + tight consolidation + breakout"
+        "\u26a0\ufe0f COUNTER-TREND: LONG trade vs bearish daily trend (100%)",
+        "ABCD Support Entry: A=1480.40 \u2192 B=1504.90 \u2192 C=1496.00",
+        "Fibonacci retrace: 63.7% (\u26a0 Outside ideal)",
+        "Low volume on BC retrace (healthy pullback) \u2713",
+        "T1: \u20b91504.90 (Prior High B) | R:R to B = 0.0:1",
+        "T2: \u20b91537.39 (2R extension)",
+        "\u2705 MACD above signal line \u2713",
+        "\ud83d\udcca T1 (1R): \u20b91521.10 - Sell 50%",
+        "\ud83c\udfaf T2 (2R): \u20b91537.39 - Close remaining"
       ],
       "invalidations": []
     }
   ],
+  "bull_flag": [],
+  "bear_flag": [],
   "reversal": [],
   "vwap": [],
   "ma_trend": [
     {
-      "symbol": "TSLA",
-      "setup": "Moving Average Trend",
-      "score": 68.0,
-      "entry": 411.75,
-      "stop": 411.64,
-      "target": 411.97,
+      "symbol": "TCS",
+      "setup": "MA Trend Pullback (9 EMA)",
+      "score": 65.0,
+      "entry": 2941.6101,
+      "stop": 2924.4464,
+      "target": 2975.9375,
       "rr": 2.0,
-      "shares": 9090,
+      "shares": 58,
       "status": "accepted",
       "reasons": [
-        "9 EMA pullback in uptrend"
+        "\u26a0\ufe0f COUNTER-TREND: LONG trade vs bearish daily trend (100%)",
+        "MA Trend Long: 9 EMA pullback and bounce",
+        "EMA Stack: 9 (2939.14) > 20 (2934.94)",
+        "MACD above signal line (momentum confirmed) \u2713",
+        "T1: \u20b92958.77 | T2: \u20b92975.94",
+        "\u2705 MACD above signal line \u2713",
+        "\ud83d\udcca T1 (1R): \u20b92958.77 - Sell 50%",
+        "\ud83c\udfaf T2 (2R): \u20b92975.94 - Close remaining"
       ],
       "invalidations": []
     }
   ],
   "support_resistance": [
     {
-      "symbol": "AAPL",
-      "setup": "Support Bounce",
+      "symbol": "INFY",
+      "setup": "Resistance Rejection (Intraday Resistance)",
       "score": 65.0,
-      "entry": 277.26,
-      "stop": 276.97,
-      "target": 277.84,
+      "entry": 1504.79,
+      "stop": 1514.54,
+      "target": 1485.2901,
       "rr": 2.0,
-      "shares": 3448,
+      "shares": 102,
       "status": "accepted",
       "reasons": [
-        "Price near support"
+        "\u2705 WITH TREND: Daily trend is bearish (100%)",
+        "Tested Intraday Resistance at \u20b91510.00",
+        "Rejection confirmed: Close below level \u2713",
+        "Upper wick: 2% of candle",
+        "T1: \u20b91495.04 | T2: \u20b91485.29",
+        "\u26a0\ufe0f MACD bullish - short not confirmed",
+        "\ud83d\udcca T1 (1R): \u20b91495.04 - Sell 50%",
+        "\ud83c\udfaf T2 (2R): \u20b91485.29 - Close remaining"
       ],
       "invalidations": []
     },
     {
-      "symbol": "AAPL",
-      "setup": "Resistance Fade",
+      "symbol": "TCS",
+      "setup": "Resistance Rejection (Intraday Resistance)",
       "score": 65.0,
-      "entry": 277.24,
-      "stop": 277.6,
-      "target": 276.52,
+      "entry": 2941.5901,
+      "stop": 2954.848,
+      "target": 2915.0743,
       "rr": 2.0,
-      "shares": 2777,
+      "shares": 75,
       "status": "accepted",
       "reasons": [
-        "Price near resistance"
-      ],
-      "invalidations": []
-    },
-    {
-      "symbol": "MSFT",
-      "setup": "Resistance Fade",
-      "score": 65.0,
-      "entry": 402.99,
-      "stop": 403.3788,
-      "target": 402.2124,
-      "rr": 2.0,
-      "shares": 2572,
-      "status": "accepted",
-      "reasons": [
-        "Price near resistance"
-      ],
-      "invalidations": []
-    },
-    {
-      "symbol": "NVDA",
-      "setup": "Support Bounce",
-      "score": 65.0,
-      "entry": 185.2,
-      "stop": 184.92,
-      "target": 185.76,
-      "rr": 2.0,
-      "shares": 3571,
-      "status": "accepted",
-      "reasons": [
-        "Price near support"
-      ],
-      "invalidations": []
-    },
-    {
-      "symbol": "NVDA",
-      "setup": "Resistance Fade",
-      "score": 65.0,
-      "entry": 185.18,
-      "stop": 185.44,
-      "target": 184.66,
-      "rr": 2.0,
-      "shares": 3846,
-      "status": "accepted",
-      "reasons": [
-        "Price near resistance"
-      ],
-      "invalidations": []
-    },
-    {
-      "symbol": "TSLA",
-      "setup": "Support Bounce",
-      "score": 65.0,
-      "entry": 411.75,
-      "stop": 411.22,
-      "target": 412.81,
-      "rr": 2.0,
-      "shares": 1886,
-      "status": "accepted",
-      "reasons": [
-        "Price near support"
-      ],
-      "invalidations": []
-    },
-    {
-      "symbol": "TSLA",
-      "setup": "Resistance Fade",
-      "score": 65.0,
-      "entry": 411.73,
-      "stop": 412.05,
-      "target": 411.09,
-      "rr": 2.0,
-      "shares": 3125,
-      "status": "accepted",
-      "reasons": [
-        "Price near resistance"
+        "\u2705 WITH TREND: Daily trend is bearish (100%)",
+        "Tested Intraday Resistance at \u20b92946.00",
+        "Rejection confirmed: Close below level \u2713",
+        "Upper wick: 17% of candle",
+        "T1: \u20b92928.33 | T2: \u20b92915.07",
+        "\u26a0\ufe0f MACD bullish - short not confirmed",
+        "\ud83d\udcca T1 (1R): \u20b92928.33 - Sell 50%",
+        "\ud83c\udfaf T2 (2R): \u20b92915.07 - Close remaining"
       ],
       "invalidations": []
     }
   ],
-  "orb": [
-    {
-      "symbol": "AAPL",
-      "setup": "ORB 15m",
-      "score": 72.0,
-      "entry": 269.79,
-      "stop": 269.25,
-      "target": 270.87,
-      "rr": 2.0,
-      "shares": 1851,
-      "status": "accepted",
-      "reasons": [
-        "Breakout above opening range"
-      ],
-      "invalidations": []
-    },
-    {
-      "symbol": "MSFT",
-      "setup": "ORB 15m",
-      "score": 72.0,
-      "entry": 411.83,
-      "stop": 412.48,
-      "target": 410.53,
-      "rr": 2.0,
-      "shares": 1538,
-      "status": "accepted",
-      "reasons": [
-        "Breakdown below opening range"
-      ],
-      "invalidations": []
-    },
-    {
-      "symbol": "NVDA",
-      "setup": "ORB 15m",
-      "score": 72.0,
-      "entry": 179.43,
-      "stop": 179.1,
-      "target": 180.09,
-      "rr": 2.0,
-      "shares": 3030,
-      "status": "accepted",
-      "reasons": [
-        "Breakout above opening range"
-      ],
-      "invalidations": []
-    },
-    {
-      "symbol": "TSLA",
-      "setup": "ORB 15m",
-      "score": 72.0,
-      "entry": 420.14,
-      "stop": 420.76,
-      "target": 418.9,
-      "rr": 2.0,
-      "shares": 1612,
-      "status": "accepted",
-      "reasons": [
-        "Breakdown below opening range"
-      ],
-      "invalidations": []
-    }
-  ]
+  "orb": [],
+  "red_to_green": [],
+  "vwap_false_breakout": []
 }

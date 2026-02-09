@@ -2,7 +2,7 @@ app:
   timezone: "Asia/Kolkata"
   output_dir: "./outputs"
   log_level: "INFO"
-  provider_mode: "groww_fallback"  # groww_fallback | yfinance | mock
+  provider_mode: "yfinance"  # yfinance | groww_fallback | mock (Groww requires API key)
 
 market:
   session_start: "09:15:00"
@@ -20,10 +20,10 @@ risk:
 filters:
   min_price: 20.0
   max_price: 10000.0
-  min_avg_volume: 200000
-  min_atr: 1.0
-  min_rel_volume: 1.5
-  min_gap_pct: 2.0
+  min_avg_volume: 500000       # AZIZ Ch.3: 500k+ shares required
+  min_atr: 0.5                 # ATR per book (50 cents minimum)
+  min_rel_volume: 2.0          # AZIZ: 2.0x+ (200% of normal volume) for Stocks in Play
+  min_gap_pct: 2.0             # AZIZ Ch.3: 2%+ gap required for Stocks in Play
 
 universe:
   source: "groww"  # groww | ./data/universe_nse.csv
@@ -58,9 +58,16 @@ daily:
   lookback_days: 30
 
 stocks_in_play:
-  require_catalyst: true
-  min_catalyst_confidence: 0.6
+  require_catalyst: true       # AZIZ: Catalyst required for "Stock in Play"
+  min_catalyst_confidence: 0.7 # Higher confidence for quality signals
   prefer_unique_catalyst: true
+
+# Andrew Aziz's Triple Screen Trend Confirmation
+trend_filter:
+  enabled: true            # Enable/disable trend analysis
+  min_strength: 0.5        # Trend strength threshold (0.0-1.0)
+  macd_confirmation: true  # Add MACD bonus/penalty (not blocking)
+  block_counter_trend: false # false = show all with warnings, true = hide counter-trend
 
 providers:
   groww:
@@ -98,3 +105,38 @@ providers:
 outputs:
   report_json: "report.json"
   report_md: "report.md"
+
+# Aziz Plan B: Intraday Scanner (activates when gappers are scarce)
+intraday_scanner:
+  enabled: true
+  trigger_threshold: 2         # Activate when <2 gappers found
+  min_rel_volume: 1.2          # Still relatively strict
+  min_recent_move: 1.0         # 1%+ intraday move
+  time_filter: ["09:45", "15:00"]  # Post-ORB to pre-close
+
+# Filter Presets
+presets:
+  strict:
+    name: "Strict (Gappers)"
+    gap_pct: 2.0
+    avg_volume: 500000
+    rel_volume: 1.5
+    catalyst: true
+    description: "Pre-market gappers only - Aziz default"
+    
+  balanced:
+    name: "Balanced"
+    gap_pct: 1.5
+    avg_volume: 300000
+    rel_volume: 1.2
+    catalyst: false
+    description: "Mixed gappers + strong movers"
+    
+  intraday:
+    name: "Intraday"
+    gap_pct: 0.0
+    avg_volume: 200000
+    rel_volume: 1.5
+    catalyst: false
+    time_filter: ["09:45", "15:00"]
+    description: "ORB/flag patterns during session"

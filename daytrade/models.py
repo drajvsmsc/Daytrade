@@ -33,6 +33,13 @@ class StrategySignal:
     status: str
     reasons: List[str] = field(default_factory=list)
     invalidations: List[str] = field(default_factory=list)
+    # Partial profit targets (Andrew Aziz's scaled exit strategy)
+    target_t1: Optional[float] = None  # First target at 1R (sell 50%)
+    target_t2: Optional[float] = None  # Second target at 2R (sell remaining)
+    # Trend confirmation fields
+    daily_trend: Optional[str] = None  # "bullish", "bearish", or "neutral"
+    trend_strength: Optional[float] = None  # 0.0 to 1.0
+    macd_confirmed: Optional[bool] = None  # Whether MACD confirms the trade direction
 
 
 @dataclass

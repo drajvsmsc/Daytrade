@@ -1,87 +1,137 @@
 <!doctype html>
 <html>
-  <head>
-    <meta charset="utf-8" />
-    <title>Day Trading Scanner</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/static/styles.css" />
-  </head>
-  <body>
-    <div class="background"></div>
-    <div class="container">
-      <header class="hero">
-        <div>
-          <p class="tag">Andrew Aziz day trading playbook · NSE focus</p>
-          <h1>Stocks in Play Scanner</h1>
-          <p class="subtitle">Scan NSE stocks for catalysts, relative volume, and classic day‑trading setups. Built for clarity so beginners can follow the logic.</p>
-        </div>
-        <div class="hero-card">
-          <h3>How it works</h3>
-          <ol>
-            <li>Stocks in Play: catalyst + high relative volume.</li>
-            <li>Strategy screeners: ABCD, Bull Flag, VWAP, ORB, etc.</li>
-            <li>Risk plan: entry, stop, target, 2:1 minimum.</li>
-          </ol>
-        </div>
-      </header>
 
-      <section class="panel">
-        <h2>Run Scan</h2>
-        <div class="options">
-          <label class="radio">
-            <input type="radio" name="provider" value="groww_fallback" checked />
-            Groww + YFinance fallback (NSE)
-          </label>
-          <label class="radio">
-            <input type="radio" name="provider" value="yfinance" />
-            YFinance only (.NS symbols)
-          </label>
-          <label class="radio">
-            <input type="radio" name="provider" value="mock" />
-            Mock data
-          </label>
-          <button id="run">Run Scan</button>
-        </div>
-      </section>
+<head>
+  <meta charset="utf-8" />
+  <title>Day Trading Scanner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Work+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
 
-      <section class="panel">
-        <h2>Progress</h2>
-        <div class="progress-row">
-          <div class="progress-bar">
-            <div id="progress-fill"></div>
-          </div>
-          <div class="progress-meta">
-            <div id="progress-text">Idle.</div>
-            <div id="progress-stage" class="muted"></div>
+<body>
+  <div class="background"></div>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <p class="tag">Andrew Aziz day trading playbook · NSE focus</p>
+        <h1>Stocks in Play Scanner</h1>
+        <p class="subtitle">Scan NSE stocks for catalysts, relative volume, and classic day‑trading setups. Built for
+          clarity so beginners can follow the logic.</p>
+      </div>
+      <div class="hero-card">
+        <h3>How it works</h3>
+        <ol>
+          <li>Stocks in Play: catalyst + high relative volume.</li>
+          <li>Strategy screeners: ABCD, Bull Flag, VWAP, ORB, Red-to-Green, etc.</li>
+          <li>Triple Screen: Daily trend + MACD confirmation.</li>
+          <li>Risk plan: Entry, Stop, T1 (1R), T2 (2R), 2:1 minimum R:R.</li>
+        </ol>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2>Run Scan</h2>
+      <div class="scan-options">
+        <div class="option-group">
+          <label class="option-label">Filter Preset</label>
+          <div class="preset-buttons" id="preset-buttons">
+            <button type="button" class="preset-btn active" data-preset="strict"
+              title="2%+ gap, 500k vol, catalyst required">
+              📊 Strict (Gappers)
+            </button>
+            <button type="button" class="preset-btn" data-preset="balanced"
+              title="1.5%+ gap, 300k vol, catalyst optional">
+              ⚖️ Balanced
+            </button>
+            <button type="button" class="preset-btn" data-preset="intraday" title="0% gap, intraday patterns only">
+              ⏰ Intraday
+            </button>
           </div>
         </div>
-      </section>
-
-      <section class="stats">
-        <div class="stat-card">
-          <div class="label">Scan Status</div>
-          <div id="status" class="value">Idle</div>
+        <div class="option-group">
+          <label class="option-label">Index Universe</label>
+          <select id="index-filter" class="index-select">
+            <option value="nifty50">Nifty 50 (50 stocks)</option>
+            <option value="nifty100">Nifty 100 (100 stocks)</option>
+            <option value="nifty200">Nifty 200 (200 stocks)</option>
+            <option value="nifty500">Nifty 500 (500 stocks)</option>
+            <option value="all">All NSE Equities (~2400 stocks)</option>
+          </select>
         </div>
-        <div class="stat-card">
-          <div class="label">Strategies</div>
-          <div id="strategy-count" class="value">0</div>
+        <div class="option-group">
+          <label class="option-label">Data Provider</label>
+          <div class="radio-group">
+            <label class="radio">
+              <input type="radio" name="provider" value="groww_fallback" checked />
+              Groww + YFinance
+            </label>
+            <label class="radio">
+              <input type="radio" name="provider" value="yfinance" />
+              YFinance only
+            </label>
+            <label class="radio">
+              <input type="radio" name="provider" value="mock" />
+              Mock data
+            </label>
+          </div>
         </div>
-      </section>
+        <button id="run" class="run-btn">🚀 Run Scan</button>
+      </div>
+    </section>
 
-      <section class="panel">
-        <h2>Screeners</h2>
-        <div class="tabs" id="tabs"></div>
-        <div class="tab-content" id="tab-content"></div>
-      </section>
+    <section class="panel search-panel">
+      <h2>🔍 Symbol Search</h2>
+      <p class="search-hint">Enter comma-separated NSE symbols (e.g., RELIANCE, TCS, INFY, HDFCBANK)</p>
+      <div class="search-row">
+        <input type="text" id="search-input" class="search-input" placeholder="RELIANCE, TCS, INFY, HDFCBANK..."
+          autocomplete="off" />
+        <button id="search-btn" class="search-btn">Search</button>
+      </div>
+      <div id="search-status" class="search-status"></div>
+      <div id="search-results" class="search-results"></div>
+    </section>
 
-      <section class="panel outputs">
-        <h2>Reports</h2>
-        <pre id="outputs"></pre>
-      </section>
-    </div>
+    <section class="panel">
+      <h2>Progress</h2>
+      <div class="progress-row">
+        <div class="progress-bar">
+          <div id="progress-fill"></div>
+        </div>
+        <div class="progress-meta">
+          <div id="progress-text">Idle.</div>
+          <div id="progress-stage" class="muted"></div>
+        </div>
+      </div>
+    </section>
 
-    <script src="/static/app.js"></script>
-  </body>
+    <section class="stats">
+      <div class="stat-card">
+        <div class="label">Scan Status</div>
+        <div id="status" class="value">Idle</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Strategies</div>
+        <div id="strategy-count" class="value">0</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Screeners</h2>
+      <div class="tabs" id="tabs"></div>
+      <div class="tab-content" id="tab-content"></div>
+    </section>
+
+    <section class="panel outputs">
+      <h2>Reports</h2>
+      <pre id="outputs"></pre>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+
 </html>
