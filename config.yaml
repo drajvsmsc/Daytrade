@@ -140,3 +140,11 @@ presets:
     catalyst: false
     time_filter: ["09:45", "15:00"]
     description: "ORB/flag patterns during session"
+
+# Trading Governor - Psychological Guardrails (Aziz Chapter on Psychology)
+governor:
+  max_trades_per_day: 5          # Aziz: "Quality over quantity"
+  fomo_filter: true              # Block trades extended > 3% from 9 EMA
+  extension_threshold: 0.03      # 3% extension = too far to chase
+  ticker_lockout_threshold: 2    # Lock ticker after 2 consecutive losses
+
